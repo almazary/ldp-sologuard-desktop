@@ -5,6 +5,9 @@
 # Secret:
 #   SOLO_DEPLOY_KEY            kunci SSH deploy (baca saja) untuk almazary/solo
 #   TAURI_SIGNING_PRIVATE_KEY  kunci privat tanda tangan pembaruan (pasangan kunci publik di tauri.conf.json)
+#   APPLE_CERTIFICATE          sertifikat Developer ID Application (.p12, base64), APPLE_CERTIFICATE_PASSWORD kata sandinya
+#   APPLE_ID, APPLE_PASSWORD   Apple ID dan app-specific password untuk notarisasi
+# Mac ditandatangani "Developer ID Application: CV. AKSARA DIGITAL" dan dinotarisasi; Windows/Linux belum ditandatangani.
 name: Rilis
 
 on:
@@ -70,6 +73,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: 'Developer ID Application: CV. AKSARA DIGITAL (P8394965TG)'
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: P8394965TG
         with:
           projectPath: desktop
           tauriScript: bun run tauri
