@@ -58,6 +58,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libdbus-1-dev libssl-dev libxdo-dev patchelf
+      # Tampilan desktop memakai ulang platform/src/lib; tsconfig platform butuh berkas yang dibuat svelte-kit sync.
+      - name: Siapkan platform
+        working-directory: platform
+        run: bun install --frozen-lockfile --ignore-scripts && bunx svelte-kit sync
       - name: Dependensi tampilan
         working-directory: desktop
         run: bun install --frozen-lockfile
