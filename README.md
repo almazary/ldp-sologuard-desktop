@@ -3,7 +3,7 @@
 Aplikasi desktop [Solo Guard](https://sologuard.id): pantau semua server dan situsmu dari menu bar Mac atau tray Windows/Linux,
 dengan notifikasi saat server tidak melapor, disk hampir penuh, atau ada temuan keamanan baru.
 
-**Unduh:** buka [halaman rilis](https://github.com/almazary/ldp-solo-desktop/releases/latest), atau tombol unduh di dasbor
+**Unduh:** buka [halaman rilis](https://github.com/almazary/ldp-sologuard-desktop/releases/latest), atau tombol unduh di dasbor
 sologuard.id. Aplikasi yang sudah terpasang memperbarui diri otomatis.
 
 | Komputer | Berkas |

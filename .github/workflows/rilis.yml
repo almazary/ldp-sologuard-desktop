@@ -1,5 +1,5 @@
 # Membangun aplikasi desktop Solo dari repo private almazary/solo dan menerbitkannya sebagai draft rilis di repo ini.
-# Jalankan manual: gh workflow run rilis.yml -R almazary/ldp-solo-desktop -f ref=<tag atau branch di almazary/solo>
+# Jalankan manual: gh workflow run rilis.yml -R almazary/ldp-sologuard-desktop -f ref=<tag atau branch di almazary/solo>
 # Versi diambil dari desktop/src-tauri/tauri.conf.json pada ref itu. Draft lalu diterbitkan manual di halaman rilis.
 #
 # Secret:
@@ -71,7 +71,7 @@ jobs:
           tauriScript: bun run tauri
           args: ${{ matrix.args }}
           owner: almazary
-          repo: ldp-solo-desktop
+          repo: ldp-sologuard-desktop
           tagName: v__VERSION__
           releaseName: Solo __VERSION__
           releaseBody: Unduh sesuai komputermu (lihat README). Aplikasi yang sudah terpasang memperbarui diri otomatis.
