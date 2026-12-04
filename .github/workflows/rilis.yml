@@ -1,0 +1,80 @@
+# Membangun aplikasi desktop Solo dari repo private almazary/solo dan menerbitkannya sebagai draft rilis di repo ini.
+# Jalankan manual: gh workflow run rilis.yml -R almazary/ldp-solo-desktop -f ref=<tag atau branch di almazary/solo>
+# Versi diambil dari desktop/src-tauri/tauri.conf.json pada ref itu. Draft lalu diterbitkan manual di halaman rilis.
+#
+# Secret:
+#   SOLO_DEPLOY_KEY            kunci SSH deploy (baca saja) untuk almazary/solo
+#   TAURI_SIGNING_PRIVATE_KEY  kunci privat tanda tangan pembaruan (pasangan kunci publik di tauri.conf.json)
+name: Rilis
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Tag atau branch di almazary/solo
+        required: true
+        default: dev-main
+
+permissions:
+  contents: write
+
+concurrency: rilis
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            args: --target aarch64-apple-darwin
+            rust_targets: aarch64-apple-darwin
+          - os: macos-latest
+            args: --target x86_64-apple-darwin
+            rust_targets: x86_64-apple-darwin
+          - os: windows-latest
+            args: ''
+            rust_targets: ''
+          - os: ubuntu-22.04
+            args: ''
+            rust_targets: ''
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: almazary/solo
+          ref: ${{ inputs.ref }}
+          ssh-key: ${{ secrets.SOLO_DEPLOY_KEY }}
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_targets }}
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri -> target
+      - name: Pustaka Linux
+        if: startsWith(matrix.os, 'ubuntu')
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libdbus-1-dev libssl-dev libxdo-dev patchelf
+      - name: Dependensi tampilan
+        working-directory: desktop
+        run: bun install --frozen-lockfile
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
+        with:
+          projectPath: desktop
+          tauriScript: bun run tauri
+          args: ${{ matrix.args }}
+          owner: almazary
+          repo: ldp-solo-desktop
+          tagName: v__VERSION__
+          releaseName: Solo __VERSION__
+          releaseBody: Unduh sesuai komputermu (lihat README). Aplikasi yang sudah terpasang memperbarui diri otomatis.
+          releaseDraft: true
+          prerelease: false
+          includeUpdaterJson: true
