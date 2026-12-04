@@ -13,10 +13,9 @@ sologuard.id. Aplikasi yang sudah terpasang memperbarui diri otomatis.
 | Windows 10/11 | `Solo_<versi>_x64-setup.exe` |
 | Linux | `Solo_<versi>_amd64.AppImage` atau `.deb` |
 
-## Masih beta: aplikasi belum ditandatangani
+## Masih beta
 
-- **Mac:** saat pertama dibuka muncul peringatan. Buka **Pengaturan Sistem → Privasi & Keamanan**, lalu klik **Tetap Buka** di
-  bagian bawah.
-- **Windows:** bila muncul "Windows melindungi PC Anda", klik **Info selengkapnya → Tetap jalankan**.
+- **Mac:** sudah ditandatangani dan dinotarisasi Apple, langsung bisa dibuka.
+- **Windows:** belum ditandatangani. Bila muncul "Windows melindungi PC Anda", klik **Info selengkapnya → Tetap jalankan**.
 
 Repo ini hanya berisi berkas rilis. Kode sumbernya private.
