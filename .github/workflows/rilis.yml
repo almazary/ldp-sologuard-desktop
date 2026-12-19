@@ -42,6 +42,10 @@ jobs:
             args: ''
             rust_targets: ''
     runs-on: ${{ matrix.os }}
+    # Biasanya 3–8 menit per OS. Batas ini menghentikan job yang macet (mis. 19 Des 2026 unduhan alat AppImage dari GitHub
+    # menggantung 20 menit; tanpa batas GitHub menunggu sampai 6 jam). Job yang kena batas cukup diulang sendiri:
+    # gh run rerun <id> -R almazary/ldp-sologuard-desktop --failed
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
